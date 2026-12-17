@@ -1,0 +1,78 @@
+/* Hallmark · shape: index-on-axis · genre: modern-minimal · theme: custom · job: hire+visit · idea: "Вертикаль: шість ЖК на одній осі, що стікає з клина V" · vibe: "архітектурний, впевнений, широкий, жовто-синій"
+ * paper: #FFFFFF · accent: #F7A900 · display: Unbounded · body: Fixel Text · hero: H1 зліва від осі, покажчик шести ЖК справа на осі під знаком V · nav: sticky bar, logo + 4 items + phone + outline button; mobile burger + bottom bar · footer: navy, logo where the axis ends, legal name, documents, confirmed socials · imagery: client brand marks (ЖК emblems), no photos · signature: жовтий клин V, що стає віссю, і шість назв ЖК на ній, як табло у вестибюлі
+ * axes: light/wide-grotesk/chromatic-amber · surface: absolute · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (no client photos with confirmed rights), answered with the axis + large index typography instead of stock or drawn objects */
+/* Hallmark · waive 7b · concept.md palette fixes paper #FFFFFF and white text on navy bands · approved concept keeps white paper so the client brand marks and navy index board stay crisp, contrast 15.81:1 */
+/* Hallmark · waive 23 · posture: committed in the stamp, concept.md block konsultatsiia · the yellow consultation band is the loudest step of the density sequence in the approved concept, text on it is navy 8.0:1 */
+/* Hallmark · answered F4 · the second filled button is the mobile bottom bar (UX-R005 in concept.md), shown only under 768px where the hero button has scrolled away; one filled primary per screen */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): fill it from design/concept.md; waivers go right below it. */
+/* Client design tokens from design/concept.md (veon-concept). Breakpoints: 768 / 1024 / 1280 (media queries use the literal values). */
+:root {
+  /* colour */
+  --color-navy: #0B2534;
+  --color-text: var(--color-navy);
+  --color-accent: #F7A900;
+  --color-accent-ink: var(--color-navy); /* text on accent fills: 8.0:1 */
+  --color-bg: #FFFFFF;
+  --color-surface: #ECEEEB;
+  --color-muted: #52616B;
+  --color-muted-on-dark: #A7B6BF;
+  --color-border: #7A878F;
+  --color-navy-raised: #12344A;
+  --color-on-dark: #FFFFFF;
+
+  /* type */
+  --font-display: "Unbounded", "Unbounded Fallback", system-ui, sans-serif;
+  --font-body: "Fixel Text", "Fixel Fallback", system-ui, sans-serif;
+  --fs-xs: 0.875rem;
+  --fs-body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);
+  --fs-lead: clamp(1.125rem, 1.055rem + 0.286vw, 1.3125rem);
+  --fs-h3: clamp(1.375rem, 1.143rem + 0.952vw, 2rem);
+  --fs-h2: clamp(1.625rem, 1.114rem + 2.095vw, 3rem);
+  --fs-h1: clamp(1.75rem, 0.914rem + 3.429vw, 4rem);
+  --lh-body: 1.55;
+  --lh-lead: 1.45;
+  --lh-tight: 1.08;
+
+  /* space: 4/8 scale */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4rem;
+  --s-7: 6rem;
+  --s-8: 8rem;
+  --section-y: clamp(4.5rem, 2.5rem + 5.5vw, 8rem);
+  --pad: 1.25rem;
+  --gap: 1rem;
+  --space: var(--pad);
+  --container: 82rem; /* 1312 */
+  --axis-w: 3px;
+  --axis-in: 1.25rem; /* distance from axis to content on narrow screens */
+
+  /* shape */
+  --radius: 4px;
+  --radius-block: 0;
+  --btn-h: 3.5rem;
+  --btn-h-sm: 3rem;
+  --tap: 2.75rem;
+  --header-h: 4rem;
+  --bar-h: 4rem;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 160ms;
+  --dur-mid: 240ms;
+  --dur-axis: 600ms;
+}
+@media (min-width: 768px) {
+  :root { --pad: 2.5rem; --gap: 1.5rem; --bar-h: 0px; }
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 5rem; --dur-axis: 900ms; }
+}
+@media (min-width: 1280px) {
+  :root { --pad: 4rem; }
+}

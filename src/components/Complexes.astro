@@ -1,0 +1,44 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { complexes, FUTURE, asset } from "../data/site";
+---
+<section id="kompleksy" class="complexes band band--dark" data-rec="UX-R002">
+  <div class="wrap axis-layout">
+    <span class="axis complexes__axis" aria-hidden="true"><span class="axis__fill"></span></span>
+    <header class="axis-left complexes__head">
+      <h2>Житлові комплекси</h2>
+    </header>
+    <p class="axis-right complexes__intro">Усі комплекси на цій сторінці будує один забудовник — Vertical Development. Оберіть свій і отримайте консультацію відділу продажу.</p>
+    <ol class="complexes__list">
+      {complexes.map((c, i) => (
+        <li class="zhk" id={`zhk-${c.slug}`} data-zhk-row>
+          <span class="zhk__marker" aria-hidden="true"></span>
+          <div class="zhk__main">
+            <span class="zhk__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span class="zhk__logo">
+              <img
+                src={asset(`images/${c.logo.file}.webp`)}
+                srcset={`${asset(`images/${c.logo.file}.webp`)} 1x, ${asset(`images/${c.logo.file}@2x.webp`)} 2x`}
+                width={c.logo.w} height={c.logo.h}
+                alt={`Логотип ЖК ${c.name}`}
+                loading="lazy" decoding="async"
+                data-rec="SEO-R005,SPD-R006"
+              />
+            </span>
+            <h3 class="zhk__name">{c.name}</h3>
+          </div>
+          <div class="zhk__info">
+            <p class="zhk__street">{c.street}</p>
+            {c.tag && <p class="zhk__tag">{c.tag}</p>}
+            {c.promo && <p class="zhk__promo">{c.promo}</p>}
+            <div class="zhk__actions">
+              <a class="btn btn--outline-accent" href="#konsultatsiia" data-zhk={c.name}>Консультація щодо ЖК</a>
+              <FutureLink note={FUTURE} class="link-future">Детальніше</FutureLink>
+              {c.quiz && <FutureLink note={FUTURE} class="link-future">Підібрати квартиру</FutureLink>}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

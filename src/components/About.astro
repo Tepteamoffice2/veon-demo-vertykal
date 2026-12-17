@@ -1,0 +1,23 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { company, FUTURE } from "../data/site";
+---
+<section id="pro-kompaniyu" class="about band band--surface" data-rec="UX-R010">
+  <div class="wrap axis-layout">
+    <span class="axis" aria-hidden="true"></span>
+    <div class="axis-left about__claim">
+      <h2 class="about__quote">Будуємо будинки нового покоління в&nbsp;Івано-Франківську</h2>
+    </div>
+    <div class="axis-right about__facts">
+      <p>Забудовник — {company.legalName}. Під брендом Vertical Development компанія будує житлові комплекси в&nbsp;Івано-Франківську і&nbsp;продає квартири в&nbsp;новобудовах від забудовника.</p>
+      <p class="about__office-label">Головний офіс</p>
+      <p class="about__office">{company.city},<br />{company.street}</p>
+      <a class="link-arrow" href={company.mapUrl} target="_blank" rel="noopener noreferrer">Відкрити на карті <Icon name="external" size={18} /></a>
+      <ul class="about__docs" aria-label="Документи компанії">
+        <li><FutureLink note={FUTURE} class="link-future">Політика конфіденційності</FutureLink></li>
+        <li><FutureLink note={FUTURE} class="link-future">Антикорупційна програма</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</section>

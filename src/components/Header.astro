@@ -1,0 +1,44 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { company, FUTURE, asset } from "../data/site";
+const nav = [
+  { href: "#kompleksy", label: "Житлові комплекси" },
+  { href: "#pro-kompaniyu", label: "Про компанію" },
+  { href: "#kontakty", label: "Контакти" },
+];
+---
+<header class="site-header" id="header" data-rec="UX-R001">
+  <div class="site-header__inner">
+    <a class="site-header__logo" href="#top" aria-label="Vertical Development — на початок сторінки">
+      <img src={asset("images/vertical-multilink.svg")} width="416" height="91" alt="Vertical Development" fetchpriority="high" />
+    </a>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><FutureLink note={FUTURE} class="site-nav__future">Умови покупки</FutureLink></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={`tel:${company.mainPhone.tel}`}>{company.mainPhone.label}</a>
+      <a class="site-header__call" href={`tel:${company.mainPhone.tel}`} aria-label={`Подзвонити ${company.mainPhone.label}`}><Icon name="phone" /></a>
+      <a class="btn btn--outline site-header__cta" href="#konsultatsiia">Консультація</a>
+      <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню">
+        <span class="burger-open"><Icon name="menu" /></span>
+        <span class="burger-close"><Icon name="close" /></span>
+      </button>
+    </div>
+  </div>
+  <div class="menu-panel" id="mobile-menu">
+    <nav aria-label="Мобільна навігація">
+      <ul class="menu-panel__list">
+        {nav.map((n) => <li><a href={n.href} data-close-menu>{n.label}</a></li>)}
+        <li><FutureLink note={FUTURE}>Умови покупки</FutureLink></li>
+      </ul>
+    </nav>
+    <div class="menu-panel__actions">
+      <a class="menu-panel__phone" href={`tel:${company.mainPhone.tel}`}>{company.mainPhone.label}</a>
+      <a class="btn btn--primary btn--block" href="#konsultatsiia" data-close-menu>Замовити консультацію</a>
+    </div>
+  </div>
+</header>

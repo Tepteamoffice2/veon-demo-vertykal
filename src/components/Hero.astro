@@ -1,0 +1,32 @@
+---
+import VMark from "./VMark.astro";
+import { complexes, company } from "../data/site";
+---
+<section id="top" class="hero band band--light" data-rec="UX-R001,UX-R011,UX-R013,GA-R002,GA-R006">
+  <div class="wrap axis-layout">
+    <span class="axis hero__axis" aria-hidden="true"></span>
+    <div class="axis-left hero__text">
+      <h1 class="hero__title" data-rec="SEO-R001,SPD-R001">Квартири від забудовника Vertical Development в&nbsp;Івано-Франківську</h1>
+      <p class="hero__lead">Будинки нового покоління в&nbsp;Івано-Франківську. Оберіть житловий комплекс — і&nbsp;поговоримо з&nbsp;відділом продажу.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#konsultatsiia">Замовити консультацію</a>
+        <p class="hero__phone">або зателефонуйте <a href={`tel:${company.mainPhone.tel}`}>{company.mainPhone.label}</a></p>
+      </div>
+    </div>
+    <div class="axis-right hero__index">
+      <VMark class="hero__mark" />
+      <span class="hero__index-title" id="pokazhchyk">Житлові комплекси</span>
+      <ol class="pointer" aria-labelledby="pokazhchyk" data-rec="UX-R002">
+        {complexes.map((c, i) => (
+          <li class="pointer__item" style={`--i:${i}`}>
+            <a href={`#zhk-${c.slug}`}>
+              <span class="pointer__num">{String(i + 1).padStart(2, "0")}</span>
+              <span class="pointer__name">{c.name}</span>
+              <span class="pointer__street">{c.street}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import Icon from "./Icon.astro";
+import { company } from "../data/site";
+---
+<section id="kontakty" class="contacts band band--light" data-rec="UX-R007">
+  <div class="wrap axis-layout">
+    <span class="axis" aria-hidden="true"></span>
+    <div class="axis-left contacts__place">
+      <h2>Контакти</h2>
+      <address class="contacts__address">Головний офіс<br /><span>{company.city}, {company.street}</span></address>
+      <a class="link-arrow" href={company.mapUrl} target="_blank" rel="noopener noreferrer">Відкрити на карті <Icon name="external" size={18} /></a>
+    </div>
+    <div class="axis-right contacts__lines">
+      <p class="contacts__label" id="phones-label">Телефони</p>
+      <ul class="contacts__phones" aria-labelledby="phones-label">
+        {company.phones.map((p) => <li><a href={`tel:${p.tel}`}>{p.label}</a></li>)}
+      </ul>
+      <p class="contacts__label">Електронна пошта</p>
+      <a class="contacts__mail" href={`mailto:${company.email}`}>{company.email}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Complexes from "../components/Complexes.astro";
+import About from "../components/About.astro";
+import Consultation from "../components/Consultation.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { company, complexes, socials } from "../data/site";
+
+const title = "Vertical Development — новобудови в Івано-Франківську";
+const description =
+  "Житлові комплекси Vertical Development в Івано-Франківську: Porto Franko, URBN, Lystopad та інші. Оберіть ЖК і замовте безкоштовну консультацію відділу продажу.";
+
+// Only facts from veon/client.json; no URLs of the current site, no ratings or prices.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "RealEstateAgent"],
+      "@id": "#organization",
+      name: company.name,
+      legalName: company.legalName,
+      telephone: company.mainPhone.tel,
+      email: company.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: company.street,
+        addressLocality: company.city,
+        addressCountry: "UA",
+      },
+      sameAs: socials.map((s) => s.url),
+    },
+    {
+      "@type": "ItemList",
+      name: "Житлові комплекси Vertical Development",
+      itemListElement: complexes.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "ApartmentComplex",
+          name: `ЖК ${c.name}`,
+          address: { "@type": "PostalAddress", streetAddress: c.street, addressLocality: company.city, addressCountry: "UA" },
+        },
+      })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} ogLocale="uk_UA" bodyRec="SPD-R002,SPD-R003,SPD-R004,SEO-R002">
+  <script slot="head" type="application/ld+json" is:inline data-rec="SEO-R003" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Complexes />
+  <About />
+  <Consultation />
+  <Contacts />
+  <Footer slot="footer" />
+  <script src="../scripts/main.ts"></script>
+</Base>

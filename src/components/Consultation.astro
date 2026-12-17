@@ -1,0 +1,46 @@
+---
+import { complexes, company } from "../data/site";
+const note = "Онлайн-заявка з’явиться в повній версії сайту";
+---
+<section id="konsultatsiia" class="consult band band--accent">
+  <div class="wrap axis-layout">
+    <span class="axis" aria-hidden="true"></span>
+    <div class="axis-left consult__direct">
+      <h2>Консультація відділу продажу</h2>
+      <p class="consult__lead">Розкажемо про житлові комплекси, планування та умови покупки. Найшвидше — зателефонувати.</p>
+      <a class="consult__phone" href={`tel:${company.mainPhone.tel}`}>{company.mainPhone.label}</a>
+      <a class="consult__mail" href={`mailto:${company.email}`}>{company.email}</a>
+    </div>
+    <div class="axis-right consult__panel">
+      <form class="form" id="consult-form" aria-describedby="form-note" novalidate data-rec="UX-R009">
+        <div class="field">
+          <label for="f-name">Ім’я</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" required />
+        </div>
+        <div class="field field--select" id="f-zhk-wrap">
+          <label for="f-zhk">Житловий комплекс <span class="field__opt">(необов’язково)</span></label>
+          <span class="select">
+            <select id="f-zhk" name="zhk" aria-describedby="f-zhk-status">
+              <option value="">Ще не обрав</option>
+              {complexes.map((c) => <option value={c.name}>ЖК {c.name}</option>)}
+            </select>
+          </span>
+          <p class="field__status" id="f-zhk-status" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-comment">Коментар <span class="field__opt">(необов’язково)</span></label>
+          <textarea id="f-comment" name="comment" rows="3"></textarea>
+        </div>
+        <div class="form__submit">
+          <button class="btn btn--primary btn--block" type="submit" disabled aria-disabled="true" aria-describedby="form-note">Надіслати заявку</button>
+          <p class="form__note" id="form-note">{note}. А поки — <a href={`tel:${company.mainPhone.tel}`}>зателефонуйте {company.mainPhone.label}</a>.</p>
+        </div>
+        <p class="form__consent">Надсилаючи заявку, ви погоджуєтесь з обробкою персональних даних відповідно до політики конфіденційності.</p>
+      </form>
+    </div>
+  </div>
+</section>

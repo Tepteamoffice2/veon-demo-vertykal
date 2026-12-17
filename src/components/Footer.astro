@@ -1,0 +1,43 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { company, socials, FUTURE, asset } from "../data/site";
+---
+<footer class="site-footer band band--dark" id="footer">
+  <div class="wrap axis-layout">
+    <span class="axis site-footer__axis" aria-hidden="true"></span>
+    <div class="axis-left site-footer__brand">
+      <a class="site-footer__logo" href="#top" aria-label="Vertical Development — на початок сторінки">
+        <img src={asset("images/vertical.svg")} width="186" height="41" alt="Vertical Development" loading="lazy" decoding="async" />
+      </a>
+      <p class="site-footer__legal">{company.legalName}<br />{company.city}, {company.street}</p>
+      <p class="site-footer__copy">© 2026 Vertical Development</p>
+      <div class="site-footer__docs-block">
+        <p class="site-footer__label">Документи</p>
+        <ul class="site-footer__docs site-footer__docs--row">
+          <li><FutureLink note={FUTURE} class="link-future">Політика конфіденційності</FutureLink></li>
+          <li><FutureLink note={FUTURE} class="link-future">Політика cookie</FutureLink></li>
+          <li><FutureLink note={FUTURE} class="link-future">Антикорупційна програма</FutureLink></li>
+        </ul>
+      </div>
+    </div>
+    <div class="axis-right site-footer__cols">
+      <nav aria-label="Соціальні мережі" data-rec="UX-R011,S-R008">
+        <p class="site-footer__label">Соцмережі</p>
+        <ul class="site-footer__social">
+          {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <p class="site-footer__label">Зв’язок</p>
+        <ul class="site-footer__docs">
+          <li><a href={`tel:${company.mainPhone.tel}`}>{company.mainPhone.label}</a></li>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="mobile-bar" aria-label="Швидкий зв’язок" data-rec="UX-R005">
+  <a class="mobile-bar__call" href={`tel:${company.mainPhone.tel}`}>Подзвонити</a>
+  <a class="mobile-bar__cta" href="#konsultatsiia">Консультація</a>
+</nav>
